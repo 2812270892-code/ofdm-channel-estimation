@@ -1,0 +1,7 @@
+numpy>=2.0
+scipy>=1.10
+matplotlib>=3.7
+torch>=2.0
+pyyaml>=6.0
+tqdm>=4.65
+streamlit>=1.30

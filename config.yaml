@@ -1,0 +1,33 @@
+# OFDM 信道估计与信号检测 — 全局配置
+# 修改此文件即可调整所有超参数，无需改动代码
+
+ofdm:
+  n_subcarriers: 64          # FFT 点数 / 子载波总数
+  n_pilots: 16               # 导频数量（梳状导频）
+  pilot_spacing: 4           # 导频间隔 = n_subcarriers / n_pilots
+  cp_len: 16                 # 循环前缀长度（≥ 最大多径时延）
+  modulation: "QPSK"         # QPSK | 16QAM | 64QAM
+
+channel:
+  model: "rayleigh"          # rayleigh（多径瑞利衰落）| awgn（纯高斯噪声）
+  n_paths: 5                 # 多径数量
+  power_decay: 0.5           # 功率延迟谱指数衰减系数（0~1，越小衰减越快）
+
+training:
+  snr_min: 0                 # 训练 SNR 下界 (dB)
+  snr_max: 30                # 训练 SNR 上界 (dB)
+  n_train_samples: 100000    # 训练样本总数
+  n_val_samples: 10000       # 验证样本数
+  batch_size: 256            # 批量大小
+  epochs: 100                # 训练轮数
+  learning_rate: 0.001       # 学习率
+  model_type: "mlp"          # mlp | cnn
+  model_save_path: "checkpoints/best_model.pt"
+
+evaluation:
+  snr_test_points: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+  n_frames_per_snr: 1000     # 每个 SNR 点测试帧数
+
+app:
+  port: 8501                 # Streamlit 端口
+  default_snr: 15            # 默认展示的 SNR 值
